@@ -43,11 +43,15 @@ class Manager:
         self.tenants = Tenant.from_json_file(self.parameters.tenants_json_path)
         self.transfers = Transfer.from_json_file(self.parameters.transfers_json_path)
         self.bills = Bill.from_json_file(self.parameters.bills_json_path)
-        self.tenants_blacklist = TenantBlacklistEntry.from_json_file(self.parameters.tenants_blacklist_json_path)
+        self.tenants_blacklist = TenantBlacklistEntry.from_json_file(
+            self.parameters.tenants_blacklist_json_path
+        )
 
     def load_additional_data(self) -> None:
         """Load additional data such as apartment events from JSON files."""
-        self.apartment_events = ApartmentEvent.from_json_file(self.parameters.apartment_events_json_path)
+        self.apartment_events = ApartmentEvent.from_json_file(
+            self.parameters.apartment_events_json_path
+        )
 
     def generate_apartment_events_report(
         self, apartment_key: str, *, only_unsolved: bool = True
@@ -89,7 +93,9 @@ class Manager:
                 total_cost += bill.amount_pln
         return total_cost
 
-    def get_settlement(self, apartment_key: str, year: int, month: int) -> ApartmentSettlement | None:
+    def get_settlement(
+        self, apartment_key: str, year: int, month: int
+    ) -> ApartmentSettlement | None:
         """Get the apartment settlement for a given apartment key, year, and month."""
         if not 1 <= month <= MONTHS_IN_YEAR:
             msg = "Month must be between 1 and 12"
@@ -108,7 +114,9 @@ class Manager:
             total_due_pln=total_cost,
         )
 
-    def create_tenants_settlements(self, apartment_settlement: ApartmentSettlement) -> list[TenantSettlement] | None:
+    def create_tenants_settlements(
+        self, apartment_settlement: ApartmentSettlement
+    ) -> list[TenantSettlement] | None:
         """Create tenant settlements based on the apartment settlement."""
         if not 1 <= apartment_settlement.month <= MONTHS_IN_YEAR:
             msg = "Month must be between 1 and 12"
@@ -116,7 +124,9 @@ class Manager:
         if apartment_settlement.apartment not in self.apartments:
             return None
         tenants_in_apartment = [
-            tenant for tenant in self.tenants.values() if tenant.apartment == apartment_settlement.apartment
+            tenant
+            for tenant in self.tenants.values()
+            if tenant.apartment == apartment_settlement.apartment
         ]
         if not tenants_in_apartment:
             return []
@@ -183,7 +193,9 @@ class Manager:
 
     def get_annual_balance(self, year: int) -> float:
         """Calculate the annual balance for a given year based on transfers and bills."""
-        total_income = sum(transfer.amount_pln for transfer in self.transfers if transfer.settlement_year == year)
+        total_income = sum(
+            transfer.amount_pln for transfer in self.transfers if transfer.settlement_year == year
+        )
         total_due = sum(bill.amount_pln for bill in self.bills if bill.settlement_year == year)
         return total_income - total_due
 
@@ -198,7 +210,9 @@ class Manager:
         return any(
             bill
             for bill in self.bills
-            if bill.apartment == apartment_key and bill.settlement_year == year and bill.settlement_month == month
+            if bill.apartment == apartment_key
+            and bill.settlement_year == year
+            and bill.settlement_month == month
         )
 
     def check_transfers_amount_range(self) -> bool:
@@ -225,7 +239,9 @@ class Manager:
                 agreement_from = date.fromisoformat(agreement_from)
                 agreement_to = self.tenants[transfer.tenant].date_agreement_to
                 agreement_to = date.fromisoformat(agreement_to)
-                if (transfer.settlement_year < agreement_from.year) or (transfer.settlement_year > agreement_to.year):
+                if (transfer.settlement_year < agreement_from.year) or (
+                    transfer.settlement_year > agreement_to.year
+                ):
                     return False
 
         return True

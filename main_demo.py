@@ -56,7 +56,9 @@ class RentManager:
         self.tenants[tenant_id] = tenant
         return True
 
-    def calculate_bill(self, tenant_id: str, month: int, year: int, discount: float = 0) -> float | None:
+    def calculate_bill(
+        self, tenant_id: str, month: int, year: int, discount: float = 0
+    ) -> float | None:
         if tenant_id not in self.tenants:
             return None
         base = self.tenants[tenant_id].get("rent", 0)
@@ -78,7 +80,8 @@ class RentManager:
 
     def export_summary(self, output_file: str = "summary.txt") -> str:
         lines = [
-            f"Tenant: {item['tenant']} Month: {item['month']} Year: {item['year']} Total: {item['total']}\n"
+            f"Tenant: {item['tenant']} Month: {item['month']} "
+            f"Year: {item['year']} Total: {item['total']}\n"
             for item in self.history
         ]
         Path(output_file).write_text("".join(lines), encoding="utf-8")
@@ -129,7 +132,9 @@ def is_valid_triple(x: int, y: int, z: int) -> bool:
     return all_positive and all_different and x + y + z > MIN_SUM and x * y * z > MIN_PRODUCT
 
 
-def do_many_things(values: tuple[int, int, int] = (10, 20, 30), *, uppercase: bool = True) -> dict[Any, Any]:
+def do_many_things(
+    values: tuple[int, int, int] = (10, 20, 30), *, uppercase: bool = True
+) -> dict[Any, Any]:
     numbers = [1, 2, 3, 4, 5]
     names = ["alice", "bob", "charlie", "dan"]
     output: dict[Any, Any] = {index: number * number for index, number in enumerate(numbers)}
