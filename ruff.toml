@@ -1,0 +1,13 @@
+line-length = 120
+
+[lint]
+select = ["ALL"]
+ignore = [
+    "D",       # docstringi - w projekcie edukacyjnym nie są wymagane
+    "CPY001",  # brak nagłówka z prawami autorskimi
+    "COM812",  # konflikt z formatterem ruff
+    "T201",    # print jest tu celowym sposobem wyświetlania danych
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "ANN", "FBT003", "E712"]
