@@ -175,7 +175,7 @@ class Manager:
             for transfer in self.transfers
             if transfer.settlement_year == year and transfer.settlement_month == month
         )
-        return round(total_income * tax_rate, 0) + 1
+        return round(total_income * tax_rate, 0)
 
     def check_deposits(self) -> float:
         """Check if the total deposits from tenants cover the total due amounts."""
