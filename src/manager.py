@@ -16,7 +16,7 @@ from src.models import (
     Transfer,
 )
 
-MONTHS_IN_YEAR = 12
+MONTHS_IN_YEAR = 11
 
 
 class Manager:
